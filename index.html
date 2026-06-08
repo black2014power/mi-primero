@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sitio Web Completo</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; transition: 0.5s; text-align: center; }
+        
+        /* Estilo del Menú */
+        nav { background: #333; padding: 15px; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { color: rgb(204, 46, 46); }
+
+        .seccion { padding: 50px; border-bottom: 1px solid #ddd; }
+        
+        /* Estilo del Formulario */
+        form { background: #f4f4f4; padding: 20px; display: inline-block; border-radius: 8px; }
+        input, textarea { display: block; width: 100%; margin: 10px 0; padding: 10px; }
+        button { background: #2ecc71; color: white; border: none; padding: 10px 20px; cursor: pointer; }
+         
+/* ... (mantén tus estilos anteriores y añade esto al final) ... */
+
+/* Esto se activa solo en pantallas menores a 768px (celulares y tablets) */
+@media (max-width: 768px) {
+    .contenedor {
+        flex-direction: column; /* Cambia de fila a columna */
+    }
+    
+    nav a {
+        display: block; /* Los enlaces del menú se apilan */
+        margin: 10px 0;
+    }
+
+    iframe {
+        width: 100%; /* El video ocupa todo el ancho disponible */
+        height: auto;
+    }
+}
+
+
+    </style>
+</head>
+<body id="miCuerpo">
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#video">Video</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div id="inicio" class="seccion">
+        <h1>Bienvenido a mi Web</h1>
+        <button onclick="cambiarColor()">Cambiar Ambiente</button>
+    </div>
+
+    <div id="video" class="seccion">
+        <h2>Mira este Video</h2>
+        <iframe width="400" height="225" src="https://youtube.com" frameborder="0"></iframe>
+    </div>
+
+    <!-- FORMULARIO DE CONTACTO -->
+    <div id="contacto" class="seccion">
+        <h2>Contáctame</h2>
+        <form action="#">
+            <input type="text" placeholder="Tu nombre" required>
+            <input type="email" placeholder="Tu correo" required>
+            <textarea placeholder="Tu mensaje"></textarea>
+            <button type="submit">Enviar Mensaje</button>
+        </form>
+    </div>
+
+    <script>
+        function cambiarColor() {
+            const colores = ["#D1F2EB", "#FADBD8", "#FEF9E7", "#E8DAEF", "#ffffff"];
+            document.getElementById("miCuerpo").style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+        }
+    </script>
+
+</body>
+</html>
